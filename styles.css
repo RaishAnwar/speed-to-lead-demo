@@ -107,3 +107,7 @@ footer p{margin:0}footer .muted{color:#CFE3DC}
   .hero{padding:36px 0 30px}.section{padding:38px 0}
   .topbar nav{gap:13px;font-size:.93rem}
 }
+html,body{overflow-x:hidden;max-width:100%}
+.wrap,.hero-grid,.try-grid,.dash-grid,.sim-vs-real,.fail-grid,.modules,.counters,.stats{min-width:0;max-width:100%}
+.table-wrap{max-width:100%}
+h1,h2,p{overflow-wrap:break-word}
