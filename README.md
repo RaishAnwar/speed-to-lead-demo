@@ -1,0 +1,11 @@
+# Speed to Lead System v3.0.0 - Interactive Demo
+
+Static, client-side simulation by Raish Anwar. Fictional data only, no real email is sent.
+
+Open `index.html` from disk or serve the folder with any static host. No backend, no CDN, no build step.
+
+Files: `index.html`, `styles.css`, `logic.js` (pure state machine), `app.js` (UI wiring), `selftest.mjs`.
+
+Run the self-test: `node selftest.mjs`
+
+Gumroad links are placeholders labelled "Gumroad link added at launch" until the product page exists.

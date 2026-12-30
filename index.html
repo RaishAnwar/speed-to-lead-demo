@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speed to Lead System v3.0.0 - Interactive Demo</title>
+<meta name="description" content="Interactive simulation of the Speed to Lead System v3.0.0 by Raish Anwar. Fictional data only, no real email is sent.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#try">Skip to the interactive demo</a>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">S</span>
+      <span><strong>Speed to Lead System</strong><small>v3.0.0 by Raish Anwar</small></span></div>
+    <nav aria-label="Demo sections">
+      <a href="#try">Try it</a><a href="#dashboard">CRM</a><a href="#failures">Failures</a><a href="#modules">Modules</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Interactive simulation - fictional data, no real email is sent</p>
+      <h1>Every enquiry answered in seconds, followed up until they reply.</h1>
+      <p class="lede">A new enquiry is saved, acknowledged instantly, alerted to you on Telegram, then followed up on Day 1 and Day 3 if there is no reply. Duplicates, opt-outs and failures are handled without double-emailing anyone.</p>
+      <div class="hero-cta">
+        <a class="btn btn-amber" href="#try">Run the simulation</a>
+        <a class="btn btn-ghost" href="#modules">See the 5 modules</a>
+      </div>
+      <p class="sim-note" role="note"><strong>Simulation, clearly labelled:</strong> everything on this page runs in your browser with fictional example.com data. No email, Telegram message or spreadsheet is touched. The real product is a set of n8n workflows you install in your own account.</p>
+    </div>
+    <ol class="flow" aria-label="Four step flow">
+      <li><span>1</span><div><strong>Capture and check</strong><p>Website, Tally, Typeform or Meta lead shapes normalised. Validation, suppression and duplicate checks run before anything is saved.</p></div></li>
+      <li><span>2</span><div><strong>Save first, then respond</strong><p>The lead lands in your CRM first. Then an instant acknowledgement with a reference code, plus a Telegram alert to you.</p></div></li>
+      <li><span>3</span><div><strong>Follow up, politely</strong><p>Day 1 and Day 3 stages, business hours only, re-checked for replies and opt-outs immediately before each send.</p></div></li>
+      <li><span>4</span><div><strong>Stop the moment they reply</strong><p>A reply or a stop keyword cancels every remaining stage. Failures become incidents, never silent losses or double sends.</p></div></li>
+    </ol>
+  </div>
+  <div class="wrap">
+    <div class="sim-vs-real" aria-label="Simulated versus real">
+      <div><h2>Simulated here</h2><ul>
+        <li>Fictional enquiries and example.com addresses</li>
+        <li>A simulated clock you advance by hand</li>
+        <li>Failures you trigger with one click</li>
+        <li>State lives only in this browser tab</li></ul></div>
+      <div><h2>Real in the product</h2><ul>
+        <li>n8n workflows in your own account, Sheets or Postgres storage</li>
+        <li>Real Gmail acknowledgement and Telegram owner alerts</li>
+        <li>Scheduled follow-ups and reply polling in your mailbox</li>
+        <li>Incident log, suppression list and recovery actions</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="try" class="section">
+  <div class="wrap">
+    <h2 class="section-title">Try it: submit a fictional enquiry</h2>
+    <p class="section-sub">Try an urgent message to see priority scoring, for example: <em>Emergency leak, need help today, please send a quote.</em> Simulated clock: <strong id="clock-label">Mon 05 Jan 09:00</strong></p>
+    <div class="try-grid">
+      <form id="enquiry-form" class="card" novalidate>
+        <label>Full name <input id="f-name" name="name" value="Alex Morgan" autocomplete="off" required></label>
+        <label>Email <input id="f-email" name="email" type="email" value="alex.morgan@example.com" autocomplete="off" required></label>
+        <label>Phone <input id="f-phone" name="phone" value="+44 7700 900123" autocomplete="off"></label>
+        <label>Source
+          <select id="f-source" name="source">
+            <option value="website">Website form</option>
+            <option value="tally">Tally form shape</option>
+            <option value="typeform">Typeform shape</option>
+            <option value="meta">Meta lead ads shape</option>
+            <option value="generic">Generic webhook JSON</option>
+          </select></label>
+        <label>Message <textarea id="f-message" name="message" rows="4" required>Emergency leak under the kitchen sink, need help today. Please send a quote.</textarea></label>
+        <button class="btn btn-amber btn-wide" type="submit" id="submit-btn">Submit fictional enquiry</button>
+        <p class="fineprint">Fictional data only. Submitting here sends nothing anywhere.</p>
+        <div class="quick-actions" aria-label="Scenario shortcuts">
+          <button type="button" class="chip" id="btn-duplicate">Resubmit same enquiry (duplicate test)</button>
+          <button type="button" class="chip" id="btn-reply">Simulate customer reply</button>
+          <button type="button" class="chip" id="btn-optout">Simulate opt-out (STOP)</button>
+          <button type="button" class="chip" id="btn-newlead">Load a second fictional lead</button>
+          <button type="button" class="chip" id="btn-reset">Reset simulation</button>
+        </div>
+      </form>
+
+      <div class="card" aria-live="polite">
+        <h3>Processing timeline</h3>
+        <p id="result-banner" class="banner">No enquiry yet. Submit the form and watch each check run in order.</p>
+        <ol id="timeline" class="timeline"></ol>
+        <div class="clock-box">
+          <h3>Advance the simulated clock</h3>
+          <p class="fineprint">Follow-ups send only if the lead is still eligible and it is inside business hours, Mon to Fri 09:00 to 17:00.</p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-teal" data-clock="1h">+1 hour</button>
+            <button type="button" class="btn btn-teal" data-clock="day1">Day 1</button>
+            <button type="button" class="btn btn-teal" data-clock="day3">Day 3</button>
+          </div>
+          <ul id="clock-notes" class="notes"></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="counters" id="counters" aria-label="Simulation counters"></div>
+  </div>
+</section>
+
+<section id="failures" class="section section-alt">
+  <div class="wrap">
+    <h2 class="section-title">Failure simulations: what happens when things break</h2>
+    <p class="section-sub">The honest part most demos skip. Trigger each failure, trigger it again, and watch incident fingerprint deduplication: repeat failures increment one incident and do not spam a second alert inside the cooldown.</p>
+    <div class="fail-grid">
+      <article class="card"><h3>Gmail timeout after delivery</h3>
+        <p>The acknowledgement may already have arrived. Delivery is marked <strong>unknown</strong> and is <strong>never auto-resent</strong>. Recovery checks sent mail for the reference code first.</p>
+        <button type="button" class="btn btn-teal" data-fail="gmail_timeout">Simulate Gmail timeout</button>
+        <button type="button" class="btn btn-ghost-dark" id="btn-recovery">Recovery: check sent mail</button></article>
+      <article class="card"><h3>Sheets storage failure (503)</h3>
+        <p>If storage fails, capture returns 503 and <strong>does not claim the lead was saved</strong>. An incident is logged and the owner is alerted, so nothing is silently lost.</p>
+        <button type="button" class="btn btn-teal" data-fail="sheets_503">Simulate Sheets 503</button></article>
+      <article class="card"><h3>Telegram alert failure</h3>
+        <p>The owner alert fails, but the <strong>lead is still saved and the customer acknowledgement still goes out</strong>. One channel failing does not lose the enquiry.</p>
+        <button type="button" class="btn btn-teal" data-fail="telegram_fail">Simulate Telegram failure</button></article>
+    </div>
+    <p id="failure-banner" class="banner" aria-live="polite">No failure simulated yet.</p>
+    <h3 class="subhead">Incident log</h3>
+    <div class="table-wrap"><table id="incidents-table">
+      <thead><tr><th>Incident</th><th>Fingerprint</th><th>Workflow / node</th><th>Error</th><th>Count</th><th>First seen</th><th>Last alert</th><th>Status</th></tr></thead>
+      <tbody><tr><td colspan="8" class="empty">No incidents yet. Trigger a failure above.</td></tr></tbody>
+    </table></div>
+  </div>
+</section>
+
+<section id="dashboard" class="section">
+  <div class="wrap">
+    <h2 class="section-title">CRM dashboard view</h2>
+    <p class="section-sub">The same leads, as the owner sees them. Click a lead row to see its activity history.</p>
+    <div class="stats" id="stats"></div>
+    <div class="table-wrap"><table id="leads-table">
+      <thead><tr><th>Lead</th><th>Customer</th><th>Source</th><th>Status</th><th>Priority</th><th>Reference</th><th>Ack</th><th>Follow-up</th><th>Received</th></tr></thead>
+      <tbody><tr><td colspan="9" class="empty">No leads yet. Submit a fictional enquiry above.</td></tr></tbody>
+    </table></div>
+    <div class="dash-grid">
+      <div class="card"><h3>Activity history <span id="activity-for" class="muted"></span></h3>
+        <ul id="activity-list" class="activity"><li class="empty">Activity will appear here.</li></ul></div>
+      <div class="card"><h3>Suppression list</h3>
+        <ul id="suppression-list" class="activity"><li class="empty">Nobody suppressed yet. Simulate an opt-out to see this work.</li></ul>
+        <p class="fineprint">Suppressed contacts are blocked from re-enrolment. Only a recorded re-opt-in with proof can remove someone in the real product.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="modules" class="section section-alt">
+  <div class="wrap">
+    <h2 class="section-title">Five modules, each useful alone. One bundle, fully integrated.</h2>
+    <p class="section-sub">Buy only the part you need, or the flagship bundle with one shared config and no duplicate notifications. Prices below are the planned launch pricing from the product spec. Final pricing is confirmed on the product page at launch.</p>
+    <div class="modules" id="module-grid"></div>
+    <p class="fineprint">Every module ships as importable n8n workflows with a setup guide, Sheets and Postgres storage editions where the spec marks them, and an installation verification step. This demo is a simulation of behaviour, not the product itself, and no live email test is claimed here.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap footer-in">
+    <p><strong>Speed to Lead System v3.0.0</strong> by Raish Anwar. <a href="https://contra.com/raishanwar" rel="noopener">contra.com/raishanwar</a></p>
+    <p class="muted">Interactive simulation with fictional data. No real email is sent from this page. No testimonials or results are claimed.</p>
+  </div>
+</footer>
+
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
