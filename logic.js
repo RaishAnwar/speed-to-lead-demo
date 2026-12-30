@@ -1,4 +1,4 @@
-/* Speed to Lead System v3.0.0 - interactive demo state machine.
+/* Speed to Lead System v4.0.0 - interactive demo state machine.
    Pure client-side simulation. Fictional data only. No network, no email. */
 (function (root) {
   "use strict";
@@ -55,7 +55,7 @@
     // Simulated clock: Monday 5 Jan 2026, 09:00 UTC. Fictional.
     var start = new Date(Date.UTC(2026, 0, 5, 9, 0, 0));
     return {
-      version: "3.0.0",
+      version: "4.0.0",
       startMs: start.getTime(),
       nowMs: start.getTime(),
       seq: 0,
