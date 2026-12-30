@@ -8,4 +8,4 @@ Files: `index.html`, `styles.css`, `logic.js` (pure state machine), `app.js` (UI
 
 Run the self-test: `node selftest.mjs`
 
-Gumroad links are placeholders labelled "Gumroad link added at launch" until the product page exists.
+Gumroad links are placeholders labelled Gumroad link added at launch until Raish confirms final price, refund policy and support terms and the product page exists. Do not publish listings before that.
