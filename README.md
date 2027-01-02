@@ -8,4 +8,4 @@ Files: `index.html`, `styles.css`, `logic.js` (pure state machine), `app.js` (UI
 
 Run the self-test: `node selftest.mjs`
 
-Launch pricing is final: modules $7, $7, $9, $7 and $5 (total $35 separately), complete bundle $19 one time, saving $16. Gumroad product links are added when the listings are published.
+Launch pricing is final: modules $7, $7, $9, $7 and $5 (total $35 separately), complete bundle $19 one time, saving $16. Buy links point to the live Gumroad listings: bundle https://raishanwar.gumroad.com/l/speed-to-lead-system and modules n8n-lead-capture, n8n-instant-lead-response, n8n-email-follow-up, n8n-workflow-reliability, n8n-crm-dashboard.

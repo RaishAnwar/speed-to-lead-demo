@@ -7,12 +7,12 @@
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 
   var MODULES = [
-    { tag: "Module 1", name: "Lead Capture and Duplicate Detection", price: "$7", items: ["Webhook capture for website, Tally, Typeform and Meta shapes", "Validation, honeypot and phone normalisation", "Suppression and 72 hour duplicate checks", "Priority scoring and save-first CRM write"] },
-    { tag: "Module 2", name: "Instant Lead Response Automation", price: "$7", items: ["Acknowledgement with reference code (standalone send starts in the capture execution; 5-minute poll in bundle)", "Telegram owner alert with quiet hours", "Claim-before-send delivery tracking", "Response time recorded per lead"] },
-    { tag: "Module 3", name: "Automated Follow-Up and Reply Detection", price: "$9", items: ["Day 1 and Day 3 stages, up to 5 configurable", "Business hours and timezone aware scheduling", "Reply detection polls every 15 minutes, then cancels remaining stages", "Stop keywords add to suppression list"] },
-    { tag: "Module 4", name: "Workflow Reliability and Error Recovery", price: "$7", items: ["Incident log with fingerprint deduplication", "Alert cooldown: repeats counted, re-alert only after cooldown", "Manual recovery for stuck or unknown deliveries", "Installation verification workflow"] },
-    { tag: "Module 5", name: "Lead Management CRM and Dashboard", price: "$5", items: ["Dashboard, leads, deliveries, suppression, activity, incidents, retry queue and settings tabs", "Funnel by status, source and priority", "Median and average response time", "Status control with terminal status guard"] },
-    { tag: "Flagship bundle", name: "Speed to Lead System, all modules integrated", price: "$19", note: "one-time purchase, save $16 versus $35 bought separately", bundle: true, items: ["All five modules with one shared config", "Event ownership matrix, one owner workflow per event", "Sheets workflows 01 to 08, Postgres 01 to 07 (no Postgres 08)", "Modules total $35 bought separately, bundle saves $16"] }
+    { tag: "Module 1", name: "Lead Capture and Duplicate Detection", url: "https://raishanwar.gumroad.com/l/n8n-lead-capture", price: "$7", items: ["Webhook capture for website, Tally, Typeform and Meta shapes", "Validation, honeypot and phone normalisation", "Suppression and 72 hour duplicate checks", "Priority scoring and save-first CRM write"] },
+    { tag: "Module 2", name: "Instant Lead Response Automation", url: "https://raishanwar.gumroad.com/l/n8n-instant-lead-response", price: "$7", items: ["Acknowledgement with reference code (standalone send starts in the capture execution; 5-minute poll in bundle)", "Telegram owner alert with quiet hours", "Claim-before-send delivery tracking", "Response time recorded per lead"] },
+    { tag: "Module 3", name: "Automated Follow-Up and Reply Detection", url: "https://raishanwar.gumroad.com/l/n8n-email-follow-up", price: "$9", items: ["Day 1 and Day 3 stages, up to 5 configurable", "Business hours and timezone aware scheduling", "Reply detection polls every 15 minutes, then cancels remaining stages", "Stop keywords add to suppression list"] },
+    { tag: "Module 4", name: "Workflow Reliability and Error Recovery", url: "https://raishanwar.gumroad.com/l/n8n-workflow-reliability", price: "$7", items: ["Incident log with fingerprint deduplication", "Alert cooldown: repeats counted, re-alert only after cooldown", "Manual recovery for stuck or unknown deliveries", "Installation verification workflow"] },
+    { tag: "Module 5", name: "Lead Management CRM and Dashboard", url: "https://raishanwar.gumroad.com/l/n8n-crm-dashboard", price: "$5", items: ["Dashboard, leads, deliveries, suppression, activity, incidents, retry queue and settings tabs", "Funnel by status, source and priority", "Median and average response time", "Status control with terminal status guard"] },
+    { tag: "Flagship bundle", name: "Speed to Lead System, all modules integrated", url: "https://raishanwar.gumroad.com/l/speed-to-lead-system", price: "$19", note: "one-time purchase, save $16 versus $35 bought separately", bundle: true, items: ["All five modules with one shared config", "Event ownership matrix, one owner workflow per event", "Sheets workflows 01 to 08, Postgres 01 to 07 (no Postgres 08)", "Modules total $35 bought separately, bundle saves $16"] }
   ];
 
   function renderModules() {
@@ -21,8 +21,8 @@
         "</span><h3>" + esc(m.name) + '</h3><p class="price">' + esc(m.price) +
         (m.note ? " <small>" + esc(m.note) + "</small>" : "") + "</p><ul>" +
         m.items.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") +
-        '</ul><a class="gumroad-link" href="#" aria-label="Gumroad link added at launch for ' + esc(m.name) +
-        '">Gumroad link added at launch</a></article>';
+        '</ul><a class="gumroad-link" href="' + esc(m.url) + '" rel="noopener" aria-label="Buy ' + esc(m.name) +
+        ' on Gumroad for ' + esc(m.price) + '">Buy on Gumroad - ' + esc(m.price) + '</a></article>';
     }).join("");
   }
 
