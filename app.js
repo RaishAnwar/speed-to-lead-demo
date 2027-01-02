@@ -7,12 +7,12 @@
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 
   var MODULES = [
-    { tag: "Module 1", name: "Lead Capture and Duplicate Detection", price: "$29", items: ["Webhook capture for website, Tally, Typeform and Meta shapes", "Validation, honeypot and phone normalisation", "Suppression and 72 hour duplicate checks", "Priority scoring and save-first CRM write"] },
-    { tag: "Module 2", name: "Instant Lead Response Automation", price: "$29", items: ["Acknowledgement with reference code (immediate standalone, 5-minute poll in bundle)", "Telegram owner alert with quiet hours", "Claim-before-send delivery tracking", "Response time recorded per lead"] },
-    { tag: "Module 3", name: "Automated Follow-Up and Reply Detection", price: "$39", items: ["Day 1 and Day 3 stages, up to 5 configurable", "Business hours and timezone aware scheduling", "Reply detection polls every 15 minutes, then cancels remaining stages", "Stop keywords add to suppression list"] },
-    { tag: "Module 4", name: "Workflow Reliability and Error Recovery", price: "$29", items: ["Incident log with fingerprint deduplication", "Alert cooldown: repeats counted, re-alert only after cooldown", "Manual recovery for stuck or unknown deliveries", "Installation verification workflow"] },
-    { tag: "Module 5", name: "Lead Management CRM and Dashboard", price: "$19", items: ["Dashboard, leads, deliveries, suppression, activity, incidents, retry queue and settings tabs", "Funnel by status, source and priority", "Median and average response time", "Status control with terminal status guard"] },
-    { tag: "Flagship bundle", name: "Speed to Lead System, all modules integrated", price: "$79", note: "regular, $59 launch for 30 days if Raish confirms", bundle: true, items: ["All five modules with one shared config", "Event ownership matrix, one owner workflow per event", "Sheets workflows 01 to 08, Postgres 01 to 07 (no Postgres 08)", "Modules sum to $145 bought separately"] }
+    { tag: "Module 1", name: "Lead Capture and Duplicate Detection", price: "$7", items: ["Webhook capture for website, Tally, Typeform and Meta shapes", "Validation, honeypot and phone normalisation", "Suppression and 72 hour duplicate checks", "Priority scoring and save-first CRM write"] },
+    { tag: "Module 2", name: "Instant Lead Response Automation", price: "$7", items: ["Acknowledgement with reference code (standalone send starts in the capture execution; 5-minute poll in bundle)", "Telegram owner alert with quiet hours", "Claim-before-send delivery tracking", "Response time recorded per lead"] },
+    { tag: "Module 3", name: "Automated Follow-Up and Reply Detection", price: "$9", items: ["Day 1 and Day 3 stages, up to 5 configurable", "Business hours and timezone aware scheduling", "Reply detection polls every 15 minutes, then cancels remaining stages", "Stop keywords add to suppression list"] },
+    { tag: "Module 4", name: "Workflow Reliability and Error Recovery", price: "$7", items: ["Incident log with fingerprint deduplication", "Alert cooldown: repeats counted, re-alert only after cooldown", "Manual recovery for stuck or unknown deliveries", "Installation verification workflow"] },
+    { tag: "Module 5", name: "Lead Management CRM and Dashboard", price: "$5", items: ["Dashboard, leads, deliveries, suppression, activity, incidents, retry queue and settings tabs", "Funnel by status, source and priority", "Median and average response time", "Status control with terminal status guard"] },
+    { tag: "Flagship bundle", name: "Speed to Lead System, all modules integrated", price: "$19", note: "one-time purchase, save $16 versus $35 bought separately", bundle: true, items: ["All five modules with one shared config", "Event ownership matrix, one owner workflow per event", "Sheets workflows 01 to 08, Postgres 01 to 07 (no Postgres 08)", "Modules total $35 bought separately, bundle saves $16"] }
   ];
 
   function renderModules() {
@@ -130,7 +130,7 @@
     if (r.ok) {
       selectedLeadId = r.lead.lead_id;
       showTimeline(r.steps, "Lead " + r.lead.lead_id + " saved. Reference " + r.lead.reference_code +
-        ", priority " + r.lead.priority_tier + " (" + r.lead.priority_score + "). Acknowledgement queued for the simulated 5-minute bundle poll (advance the clock); standalone sends immediately. Follow-up scheduled.", false);
+        ", priority " + r.lead.priority_tier + " (" + r.lead.priority_score + "). Acknowledgement queued for the simulated 5-minute bundle poll (advance the clock); standalone send starts in the capture execution. Follow-up scheduled.", false);
     } else if (r.reason === "duplicate") {
       selectedLeadId = r.lead.lead_id;
       showTimeline(r.steps, "Duplicate detected. Existing lead " + r.lead.lead_id +

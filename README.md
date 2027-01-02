@@ -8,4 +8,4 @@ Files: `index.html`, `styles.css`, `logic.js` (pure state machine), `app.js` (UI
 
 Run the self-test: `node selftest.mjs`
 
-Gumroad links are placeholders labelled Gumroad link added at launch until Raish confirms final price, refund policy and support terms and the product page exists. Do not publish listings before that.
+Launch pricing is final: modules $7, $7, $9, $7 and $5 (total $35 separately), complete bundle $19 one time, saving $16. Gumroad product links are added when the listings are published.

@@ -6,7 +6,7 @@
   // Product defaults (core CONFIG): urgent list, source weights, tier cut-offs.
   var URGENT = ["urgent", "emergency", "asap", "today"];
   var SOURCE_WEIGHTS = { referral: 25, meta_lead_ads: 10, meta: 10, website: 5, tally: 5, typeform: 5 };
-  var ACK_POLL_MS = 5 * 60 * 1000; // bundle workflow 02 poll; standalone sends immediately
+  var ACK_POLL_MS = 5 * 60 * 1000; // bundle workflow 02 poll; standalone send starts in the capture execution
 
   function pad(n) { return String(n).padStart(2, "0"); }
   function fmtTime(d) {
@@ -155,7 +155,7 @@
       status: "new", priority_tier: pri.tier, priority_score: pri.score, priority_hits: pri.hits,
       reference_code: "STL-" + (1000 + n), received_at: fmtTime(now(state)), receivedMs: state.nowMs,
       // Bundle simulation: ack waits for the next 5-minute poll (advance the
-      // simulated clock). Standalone capture-lite would send immediately.
+      // simulated clock). Standalone capture-lite send starts in the capture execution.
       ack_status: "pending", ack_sent_at: null, ack_dueMs: state.nowMs + ACK_POLL_MS,
       ack_sentMs: null, response_seconds: null,
       stage_index: 1, stage_status: "scheduled",
@@ -166,7 +166,7 @@
     state.counters.saved += 1;
     state.lastLeadId = lead.lead_id;
     step("Save to CRM", "done", "Lead " + lead.lead_id + " saved first, before any email. Priority " + pri.tier + " (score " + pri.score + ")" + (pri.hits.length ? " from: " + pri.hits.join(", ") : "") + ".");
-    step("Acknowledgement queued (bundle poll)", "done", "Bundle workflow 02 polls every 5 minutes, so this simulated ack to " + email + " with reference " + lead.reference_code + " sends when you advance the simulated clock by 5 minutes. Standalone Instant Response would send immediately. No real email is sent in this demo.");
+    step("Acknowledgement queued (bundle poll)", "done", "Bundle workflow 02 polls every 5 minutes, so this simulated ack to " + email + " with reference " + lead.reference_code + " sends when you advance the simulated clock by 5 minutes. Standalone Instant Response send starts in the capture execution, with no promised number of seconds. No real email is sent in this demo.");
     step("Telegram owner alert", "done", "Simulated owner alert goes with the acknowledgement poll in this bundle simulation, with name, source and priority.");
     step("Follow-up scheduled", "done", "Stage 1 due " + fmtTime(new Date(lead.stage1_dueMs)) + ", stage 2 due " + fmtTime(new Date(lead.stage2_dueMs)) + ", business hours only. Reply detection polls every 15 minutes in the product.");
     log(state, lead.lead_id, "lead_saved", "Saved from " + source + ", priority " + pri.tier + " score " + pri.score + ", ack pending for 5-minute bundle poll, follow-up scheduled");
@@ -226,7 +226,7 @@
         lead.response_seconds = Math.round((lead.ack_sentMs - lead.receivedMs) / 1000);
         state.counters.acksSent += 1;
         state.counters.ownerAlerts += 1;
-        notes.push(lead.lead_id + " acknowledgement sent (simulated) on the 5-minute bundle poll at " + lead.ack_sent_at + ", " + lead.response_seconds + " simulated seconds after capture. Standalone would send immediately.");
+        notes.push(lead.lead_id + " acknowledgement sent (simulated) on the 5-minute bundle poll at " + lead.ack_sent_at + ", " + lead.response_seconds + " simulated seconds after capture. Standalone send starts in the capture execution.");
         log(state, lead.lead_id, "ack_sent", "Ack simulated on 5-minute bundle poll, response " + lead.response_seconds + " simulated seconds");
       }
     });

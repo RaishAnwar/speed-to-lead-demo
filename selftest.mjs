@@ -10,7 +10,7 @@ function check(name, cond) {
 }
 
 const html = readFileSync(new URL("./index.html", import.meta.url), "utf8");
-check("html title present", html.includes("Speed to Lead System v3.0.0 - Interactive Demo"));
+check("html title present", html.includes("Speed to Lead System v4.1.0 - Interactive Demo"));
 for (const id of ["enquiry-form","timeline","leads-table","incidents-table","module-grid","counters","btn-reply","btn-optout","btn-recovery"])
   check("html id " + id, html.includes('id="' + id + '"'));
 check("simulation labelling present", html.includes("fictional data, no real email is sent"));
